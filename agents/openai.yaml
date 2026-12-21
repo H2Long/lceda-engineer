@@ -1,0 +1,4 @@
+interface:
+  display_name: "嘉立创 EDA 设计宪法"
+  short_description: "从需求访谈到打样复核，使用嘉立创专业版命令行设计和交付硬件"
+  default_prompt: "使用 $lceda-engineer 按设计宪法开展硬件设计，先整理已知条件并询问关键遗漏。"
