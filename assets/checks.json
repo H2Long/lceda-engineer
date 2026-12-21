@@ -1,0 +1,15 @@
+{
+  "project_id":"synthetic","board_id":"B","pcb_id":"P","scope":"example",
+  "revision":"r1","frame":"XY-up","units":"mm",
+  "min_gap":0.25,
+  "bodies":[{"id":"Plug","bounds":[0,0,0,3,3,3]},{"id":"C1","bounds":[4,0,0,6,3,6]}],
+  "paths":[{"id":"VAMP","copper_c":45,"limit_mv":80,
+    "outbound":[
+      {"id":"supply","kind":"trace","amps":1.5,"length":30,"width":1,"copper_um":35,
+       "rated_a":2,"basis":"synthetic"},
+      {"id":"bank","kind":"via","amps":1.5,"length":1.6,"finished_hole":0.3,"plating_um":20,
+       "count":3,"effective":2,"rated_a":2,"basis":"synthetic"},
+      {"id":"socket","kind":"part","amps":1.5,"resistance_mohm":8,"rated_a":2,"basis":"synthetic"}],
+    "return":[{"id":"return","kind":"trace","amps":1.5,"length":30,"width":2,"copper_um":35,
+       "rated_a":2,"basis":"synthetic"}]}]
+}

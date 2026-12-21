@@ -1,0 +1,21 @@
+{
+  "project_id":"synthetic","board_id":"B","pcb_id":"P","scope":"test-net",
+  "revision":"r1","frame":"XY-up","units":"mm",
+  "stack":[{"id":"T","role":"signal"},{"id":"I1","role":"plane"},
+           {"id":"I2","role":"signal"},{"id":"B","role":"signal"}],
+  "pad_count":3,
+  "pads":[
+    {"id":"A.1","net":"S","layers":["T"],"circle":[1,2,0.25]},
+    {"id":"B.1","net":"S","layers":["B"],"circle":[9,2,0.25]},
+    {"id":"P.1","net":"GND","layers":["I1"],"circle":[2,3,0.25]}
+  ],
+  "copper":[
+    {"layers":["T"],"path":[[1,2],[3,2]],"width":0.6},
+    {"layers":["I2"],"path":[[3,2],[7,2]],"width":0.6},
+    {"layers":["B"],"path":[[7,2],[9,2]],"width":0.6},
+    {"layers":["I1"],"polygon":[[0,0],[10,0],[10,4],[0,4]],
+     "holes":[[[2.5,1.5],[2.5,2.5],[3.5,2.5],[3.5,1.5]],
+              [[6.5,1.5],[6.5,2.5],[7.5,2.5],[7.5,1.5]]]}
+  ],
+  "drills":[{"circle":[3,2,0.12],"plated":true},{"circle":[7,2,0.12],"plated":true}]
+}

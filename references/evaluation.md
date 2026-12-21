@@ -1,6 +1,6 @@
 # 离线评估与 CLI 对接
 
-从技能根目录运行，Python 3.9 及以上，无额外包。脚本只读 JSON，向标准输出写 JSON。它既不操作客户端，也不生成可直接写入的指令。任何修改都需回到 easyeda-cli 的目标会话，按[宪法第二章](constitution.md)校验并落地。
+本页仅说明基础 place 与 routes。两者从技能根目录运行，Python 3.9 及以上，无额外包。v3 新增命令见[试布](trials.md)及[连通检查](verification.md)。脚本只读 JSON，向标准输出写 JSON。它既不操作客户端，也不生成可直接写入的指令。任何修改都需回到 easyeda-cli 的目标会话，按[宪法第二章](constitution.md)校验并落地。
 
 ## 从官方 CLI 获得输入
 
@@ -49,10 +49,12 @@ python3 scripts/pcb.py place assets/placement.json
 ```sh
 python3 scripts/pcb.py routes before.json
 python3 scripts/pcb.py routes after.json --before before.json
-python3 -B -m unittest discover -s tests
+python3 -B -m unittest discover -s tests -p test_pcb.py
 ```
 
 - counts 来自独立的原始对象计数。防止映射时漏掉直线和过孔。vias 的每个对象至少提供字符串 id 和 net。层 ID 类型须前后一致。只含铺铜或弧线的范围不适用。
 - by_net 列出逐网线长、线段数、孔数、直线最窄宽度和对应线段 ID。review 标出偏离 45° 倍数超过 1° 的线段、短于两倍线宽的线段、重叠端点相同的线段和异常折点。只对同层同网完全相同的端点计相邻，双边节点按内角分类，三边以上提示分支。点落在线中间、跨层焊盘和弧形拐角不会自动识别。
 - comparison 给出后减前的总量、指标改变的网络、新增及消失的网络。必须解释 missing_nets，例如漏采、改名、改走铺铜或误删。相同指标也可能对应不同铜形。对保留项另比对对象、坐标与网络。
 - 无论计算结果如何，另核验原生 DRC、未布线、跨层连接、铜区细颈、差分、隔离、接地和保存重开。需要时用 lceda-layout-skill 的 route_score.py 复查冗余平行线、回流孔和死端候选，并说明其解析范围和计数差异。
+
+v3 的 routes --before 另列 changed_line_geometry。对每网直线的层、端点和宽度标准化排序并计算 SHA-256，忽略线段方向和 ID。统计相同时仍能发现平移或换层。数字表示、重新分段也可能改变摘要。未覆盖过孔坐标、弧线、焊盘与铜面，须单独核对。物理断连用 copper 或 cam 复查。

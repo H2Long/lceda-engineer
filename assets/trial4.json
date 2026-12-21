@@ -1,0 +1,26 @@
+{
+  "project_id":"synthetic","board_id":"B","pcb_id":"P","scope":"local",
+  "revision":"demo-1","frame":"XY-up","units":"mm",
+  "stack":[{"id":"T","role":"signal"},{"id":"I1","role":"plane"},
+           {"id":"I2","role":"plane"},{"id":"B","role":"signal"}],
+  "window":[0,0,12,10],"grid":0.25,"clearance":0.15,
+  "protected_nets":["GND","VCC"],"attempts":2,
+  "blockers":[{"layers":["T","I1","I2","B"],"box":[5,0,6,10]}],
+  "ports":{
+    "R1.1":{"net":"S","at":[4.5,5],"layer":"T","radius":0.12},
+    "U1.1":{"net":"S","at":[6.3,5],"layer":"T","radius":0.12}
+  },
+  "requests":[{"net":"S","a":"R1.1","b":"U1.1","width":0.15,"layers":["T"],"reference":true}],
+  "references":{"T":{"layer":"I1","box":[0,0,12,10]}},
+  "placement":{
+    "pivot":[4.5,5],"shifts":[[0,0],[4.5,0]],"angles":[0],
+    "owners":{"signal":["R1"]},
+    "window":[0,0,12,10],"obstacles":{"wall":[5,0,6,10],"U1":[6.1,4.8,6.5,5.2]},
+    "members":{"R1":{"anchor":[4.5,5],"box":[4.2,4.7,4.8,5.3],"locked":false,
+               "free_smd":true,"pads":{"R1.1":[4.5,5]}}},
+    "fixed_pads":{"U1.1":[6.3,5]},
+    "links":[{"a":"R1.1","b":"U1.1","net":"S"}]
+  },
+  "sections":[{"id":"cut","layer":"T","a":[0,5],"b":[12,5],"width":0.2,
+               "gap":0.2,"margin":0.2,"required":15}]
+}

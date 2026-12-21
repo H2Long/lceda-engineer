@@ -21,3 +21,19 @@
 ## 新经验如何加入
 
 把用户纠正、设计偏好、来自手册的约束、技术故障、可复现反例分别写入[项目记录](../assets/record.md)。附触发条件、修改前后数据、适用边界与复查步骤。外部分享前去除私有工程、坐标、截图和凭据，遵循授权。只有能说明适用场景和反例的经验才提议升级为通用规则。
+
+## v3.0　外部方法与工程取舍
+
+以下公开资料用于提取思路。脚本在本仓独立编写，不要求安装这些 Skill。其他项目的执行方式、经验阈值和示例硬件均不作为现场证据。
+
+|参考|本版采用的做法|
+|---|---|
+|[v0id-byte · place_route](https://github.com/v0id-byte/lceda-pcb-automation/blob/main/tools/place_route.py)|候选位置与实际局部试布共同判断。将定位孔、禁区和线宽纳入寻路。|
+|[zsy-smu · 联合试布](https://github.com/zsy-smu/easyeda-pcb-design/blob/main/references/competitive-workflows.md)|失败时回退整个分支、改变顺序、限制搜索量，分开统计通道总量与连续容量。|
+|[zsy-smu · 实铜检查](https://github.com/zsy-smu/easyeda-pcb-design/blob/main/references/copper-tool.md)|从制造包逐层构造铜连接，与独立焊盘表比较。本实现增加显式四层顺序与孔壁接触检查。|
+|[LuweiLiao · 模块修改](https://github.com/LuweiLiao/jlceda-skill/blob/main/skills/jlceda-pcb/references/module-workflow.md)|保留边界接点和模块外远端铜，改线后对照实际几何。|
+|[mccartyp · pcb-place](https://github.com/mccartyp/pcb-place)|区分功能分类与唯一坐标归属。|
+|[EasyEDA · eprj3](https://github.com/easyeda/easyeda-eprj3-skill/blob/main/SKILL.md)|区分同网焊盘重叠、三维包络干涉与实际装配。主入口仍为官方 CLI。|
+|[KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools/blob/main/.claude/skills/plan-pcb-routing/SKILL.md) 与 [Diode663](https://github.com/Diode663/kicad-claude-skills/blob/main/skills/kicad-pcb-placement/SKILL.md)|按真实封装和出口深度评估扇出，保护手动摆件，贴片坐标修正须记录封装、板面和依据。|
+
+复现两种误判。其一，短飞线被全层障碍切断，较长方案可直达。其二，平移一段直线后线长与数量不变，但几何摘要改变，铜连接断开。两者均有自动回归，保留旧命令兼容性。

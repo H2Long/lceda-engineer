@@ -1,0 +1,3 @@
+# Optional v3 geometry and CAM checks, tested with Python 3.14.
+shapely==2.2.0
+gerbonara==1.6.3

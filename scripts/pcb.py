@@ -184,6 +184,7 @@ def routes(obj):
     nodes = defaultdict(list)
     nets, issues = {}, []
     edges = set()
+    geometry = defaultdict(list)
     ids = set()
 
     def register(entry, kind):
@@ -210,6 +211,7 @@ def routes(obj):
         if edge in edges:
             issues.append(dict(kind="repeated_span", net=net, layer=layer, at=start, id=line["id"]))
         edges.add(edge)
+        geometry[net].append(json.dumps([layer, *sorted((start,end)), width]))
         angle = math.degrees(math.atan2(end[1]-start[1], end[0]-start[0]))
         if abs(angle - 45*round(angle/45)) > 1:
             issues.append(dict(kind="off_grid_angle", net=net, layer=layer, at=start, id=line["id"]))
@@ -240,7 +242,9 @@ def routes(obj):
     for kind in ("off_grid_angle", "shorter_than_2W", "right_angle", "acute_or_reversal",
                  "branch_candidate", "repeated_span"):
         total[kind] = sum(entry["kind"] == kind for entry in issues)
-    return dict(total=total, by_net=nets, review=issues,
+    hashes = {net:sha256(json.dumps(sorted(parts)).encode()).hexdigest()
+              for net,parts in geometry.items()}
+    return dict(total=total, by_net=nets, review=issues, line_geometry_sha256=hashes,
                 coverage="Straight lines, exact co-layer endpoints and via counts only. "
                          "No arcs, interior intersections, pad/via joins, copper, opens, "
                          "clearance, current capacity, return path or DRC verdict.")
@@ -253,7 +257,9 @@ def compare(before, after):
         a, b = old[key], new[key]
         if any(a[k] != b[k] for k in ("lines", "vias", "length_mm", "min_width_mm")):
             changed[key] = dict(before=a, after=b)
-    return dict(added_nets=sorted(new.keys()-old.keys()), missing_nets=sorted(old.keys()-new.keys()),
+    h1,h2 = before["line_geometry_sha256"],after["line_geometry_sha256"]
+    moved = sorted(n for n in h1.keys()|h2.keys() if h1.get(n)!=h2.get(n))
+    return dict(changed_line_geometry=moved, added_nets=sorted(new.keys()-old.keys()), missing_nets=sorted(old.keys()-new.keys()),
                 metrics_changed=changed,
                 delta={k: round(after["total"][k]-v, 6) for k, v in before["total"].items()})
 
@@ -261,17 +267,19 @@ def compare(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("place", "routes"):
+    for name in ("place", "routes", "plan", "channels", "copper", "cam", "power", "assembly"):
         action = commands.add_parser(name)
         action.add_argument("snapshot", type=Path)
         if name == "routes":
             action.add_argument("--before", type=Path)
+        if name == "cam":
+            action.add_argument("archive", type=Path)
     args = parser.parse_args()
     meta, obj = load(args.snapshot)
     if args.command == "place":
         result = place(obj)
         valid = result["feasible_count"] > 0
-    else:
+    elif args.command == "routes":
         result = routes(obj)
         valid = True
         if args.before:
@@ -279,6 +287,20 @@ def main():
             for key in IDENTITY:
                 require(meta[key] == prior[key], f"comparison scope mismatch: {key}")
             result.update(before=prior, comparison=compare(routes(raw), result))
+    else:
+        if args.command in ("plan","channels"):
+            from planner import plan, channels
+            result = (plan if args.command=="plan" else channels)(obj)
+        elif args.command == "copper":
+            from copper import connectivity, copper_model
+            result = connectivity(obj, *copper_model(obj))
+        elif args.command == "cam":
+            from cam import check_zip
+            result = check_zip(obj,args.archive)
+        else:
+            from engineering import assembly, power
+            result = (assembly if args.command=="assembly" else power)(obj)
+        valid = result["status"] in ("CANDIDATE","CHECKED")
     print(json.dumps(dict(ok=valid, snapshot=meta, **result), ensure_ascii=False, allow_nan=False))
     return 0 if valid else 1
 
@@ -286,6 +308,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, OSError, KeyError, TypeError, AttributeError, OverflowError) as err:
-        print(json.dumps({"ok": False, "error": str(err)}, ensure_ascii=False))
+    except Exception as err:
+        print(json.dumps({"ok": False, "error": str(err), "type": type(err).__name__}, ensure_ascii=False))
         sys.exit(2)
