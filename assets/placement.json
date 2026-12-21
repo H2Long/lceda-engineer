@@ -1,0 +1,16 @@
+{
+  "project_id": "demo", "board_id": "board-A", "pcb_id": "pcb-A",
+  "revision": "demo-r1", "scope": "feedback", "frame": "top-xy-up", "units": "mm",
+  "window": [0, 0, 16, 12], "pivot": [8, 6],
+  "shifts": [[0, 0], [-1, 0], [1, 0]], "angles": [0, 90, 180, 270],
+  "obstacles": {"R2": [10.2, 4, 13, 8], "escape": [7, 8.2, 9, 11]},
+  "members": {
+    "R1": {"anchor": [8, 6], "locked": false, "box": [6.5, 5.3, 9.5, 6.7],
+           "pads": {"R1.1": [8.8, 6], "R1.2": [7.2, 6]}}
+  },
+  "fixed_pads": {"U1.3": [4, 6], "R2.1": [11, 6]},
+  "links": [
+    {"net": "FB", "a": "R1.1", "b": "U1.3", "weight": 3, "max_mm": 4},
+    {"net": "VOUT", "a": "R1.2", "b": "R2.1"}
+  ]
+}
