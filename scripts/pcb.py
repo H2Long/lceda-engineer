@@ -267,7 +267,7 @@ def compare(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("place", "routes", "plan", "channels", "copper", "cam", "power", "assembly"):
+    for name in ("place", "routes", "plan", "autoroute", "channels", "copper", "cam", "power", "assembly"):
         action = commands.add_parser(name)
         action.add_argument("snapshot", type=Path)
         if name == "routes":
@@ -288,7 +288,10 @@ def main():
                 require(meta[key] == prior[key], f"comparison scope mismatch: {key}")
             result.update(before=prior, comparison=compare(routes(raw), result))
     else:
-        if args.command in ("plan","channels"):
+        if args.command == "autoroute":
+            from autoroute import autoroute
+            result = autoroute(obj)
+        elif args.command in ("plan","channels"):
             from planner import plan, channels
             result = (plan if args.command=="plan" else channels)(obj)
         elif args.command == "copper":

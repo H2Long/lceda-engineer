@@ -1,4 +1,4 @@
 interface:
-  display_name: "嘉立创 EDA 设计宪法 v4.0"
-  short_description: "用官方 CLI 设计与审板，复核电机驱动、采样量程、布局布线和实际铜连接"
+  display_name: "嘉立创 EDA 设计宪法 v4.1"
+  short_description: "用官方 CLI 设计与审板，支持电机驱动审查、C++ 多端试布与铜连接验证"
   default_prompt: "使用 $lceda-engineer 梳理硬件需求，按设计宪法选择布局和布线方案，以 easyeda-cli 执行并验证。"

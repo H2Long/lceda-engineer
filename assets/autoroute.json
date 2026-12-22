@@ -1,0 +1,25 @@
+{
+  "project_id":"synthetic", "board_id":"B", "pcb_id":"P",
+  "scope":"breakout", "revision":"demo-1", "frame":"XY-up", "units":"mm",
+  "stack":[{"id":"top","role":"signal"},{"id":"L2","role":"plane"},
+           {"id":"L3","role":"plane"},{"id":"bottom","role":"signal"}],
+  "window":[-1,-1,12,10], "grid":0.25, "clearance":0.15,
+  "outline":{"polygon":[[-1,0],[0,-1],[12,-1],[12,10],[-1,10]],
+             "holes":[[[5,3],[6,3],[6,6],[5,6]]]},
+  "protected_nets":["return","bus"],
+  "blockers":[{"box":[2,3,3,6],"layers":["top"]},
+              {"circle":[8,4,0.6],"layers":["L2"]}],
+  "via":{"hole":0.3,"diameter":0.65,"cost":2,"windows":[{"box":[3,0,10,9]}]},
+  "ports":{
+    "P.1":{"net":"enable","layer":"top","at":[0.7,4],"radius":0.3},
+    "P.2":{"net":"enable","layer":"top","at":[10,4],"size":[1.2,0.6],"kind":"oval","angle":90},
+    "P.3":{"net":"enable","layer":"bottom","at":[8,1],"radius":0.3},
+    "P.4":{"net":"sense","layer":"top","at":[1,8],"radius":0.3},
+    "P.5":{"net":"sense","layer":"top","at":[10,8],"radius":0.3}
+  },
+  "references":{"top":{"layer":"L2","box":[0,7,11,9]}},
+  "requests":[
+    {"net":"sense","a":"P.4","b":"P.5","width":0.2,"layers":["top"],"reference":true},
+    {"net":"enable","terminals":["P.1","P.2","P.3"],"width":0.25,"layers":["top","bottom"]}
+  ]
+}

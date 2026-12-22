@@ -1,5 +1,7 @@
 # 双层与四层板的局部试布
 
+选择工具时先区分布局和走线。需要同时比较摆位用 plan，布局冻结后需要多端树或更多普通网络用 [autoroute](autoroute.md)。两者共享身份与几何约定，切换前重新核对端口和障碍。
+
 ## 使用入口
 
 先按 easyeda-cli 和[宪法](constitution.md)操作。只读检查与仿真时不改变工程。所有脚本从技能根目录运行。本机已配置时使用 `$HOME/.local/share/lceda-engineer/v3/bin/python`。在新机器上使用 Python 3.12+ 独立虚拟环境，按项目授权安装依赖，不改系统 Python。
