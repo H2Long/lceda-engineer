@@ -1,11 +1,11 @@
 ---
 name: lceda-engineer
-description: 嘉立创 EDA 专业版硬件设计与审板。用于从模糊需求开始设计、复用改板、原理图整理、PCB 器件摆放、双层和四层板扇出、A* 局部试布、多网回退、铺铜、Gerber 连通性检查和打样交付。以 easyeda-cli（lcedacli）调用 lceda-pro。纯命令查询、插件开发或固件任务无需启动设计流程。
+description: 嘉立创 EDA 专业版硬件设计与审板。用于从模糊需求开始设计、复用改板、FOC 电机驱动与双 H 桥审查、电流采样量程核算、原理图整理、PCB 器件摆放、双层和四层板扇出、A* 局部试布、多网回退、铺铜、Gerber 连通性检查和打样交付。以 easyeda-cli（lcedacli）调用 lceda-pro。纯命令查询、插件开发或固件任务无需启动设计流程。
 metadata:
-  version: "3.0"
+  version: "4.0"
 ---
 
-# 嘉立创硬件设计宪法 v3.0
+# 嘉立创硬件设计宪法 v4.0
 
 先读[宪法](references/constitution.md)，区分讨论、只读检查、授权修改和生产交付。用户只要建议或先提问时，停在讨论。保留已确认的决定。
 
@@ -27,6 +27,7 @@ metadata:
 
 |任务|先读与交付要点|
 |---|---|
+|FOC、H 桥、分流采样或再生制动|读[电机驱动专项](references/motor-drive.md)，按实际拓扑核算量程、母线储能、栅极与回流路径，交接固件参数。|
 |新建、选型、需求变更|[访谈与示例](references/interview.md)。先问会改变方案的问题，标明推荐和假设。|
 |原理图|宪法第 2、3、4 章。可参考 lceda-sch-rules 的分区和标注。逐脚核网并看整页渲染。|
 |PCB 新建、改板、换件或摆放|[器件布局](references/placement.md)和[对应模块](references/domains.md)。产出保留清单、候选比较、禁区与出线通道。|
